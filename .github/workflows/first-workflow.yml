@@ -27,8 +27,8 @@ jobs:
           echo "Company: $COMPANY"
 
       - name: Print job variable
-        run: echo "Environment: $ENVIRONMENT"
-
+- name: Print job variable
+  run: echo "Environment: $ENVIRONMENT"
       - name: Step-level variable
         env:
           VERSION: "1.0"
