@@ -1,0 +1,24 @@
+
+name: First GitHub Actions Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  my-first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Welcome message
+        run: echo "Hello DevOps Engineer!"
+
+      - name: Check Linux version
+        run: cat /etc/os-release
+
+      - name: Check current directory
+        run: pwd
+
+      - name: List files
+        run: ls -la
