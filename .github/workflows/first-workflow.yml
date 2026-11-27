@@ -1,5 +1,5 @@
 
-name: Multi Job CI Pipeline
+name: Parallel Jobs CI Pipeline
 
 on:
   push:
@@ -10,32 +10,27 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Build application
         run: echo "Building application..."
 
-      - name: Build completed
-        run: echo "Build successful!"
-
-  test:
+  unit-tests:
     runs-on: ubuntu-latest
     needs: build
-
     steps:
-      - name: Run tests
-        run: echo "Running application tests..."
+      - name: Run unit tests
+        run: echo "Running unit tests..."
 
-      - name: Test completed
-        run: echo "All tests passed!"
+  security-scan:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Security scan
+        run: echo "Scanning application security..."
 
   deploy:
     runs-on: ubuntu-latest
-    needs: test
-
+    needs: [unit-tests, security-scan]
     steps:
       - name: Deploy application
         run: echo "Deploying application..."
-
-      - name: Deployment completed
-        run: echo "Deployment successful!"
