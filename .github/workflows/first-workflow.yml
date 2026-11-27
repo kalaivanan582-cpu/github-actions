@@ -1,5 +1,5 @@
 
-name: First GitHub Actions Workflow
+name: GitHub Actions - Checkout Practice
 
 on:
   push:
@@ -7,18 +7,18 @@ on:
       - main
 
 jobs:
-  my-first-job:
+  checkout-job:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Welcome message
-        run: echo "Hello DevOps Engineer!"
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Check Linux version
-        run: cat /etc/os-release
-
-      - name: Check current directory
+      - name: Show current directory
         run: pwd
 
-      - name: List files
+      - name: List repository files
         run: ls -la
+
+      - name: Print repository name
+        run: echo "Repository checkout completed!"
