@@ -1,5 +1,5 @@
 
-name: GitHub Actions - Checkout Practice
+name: Multi Job CI Pipeline
 
 on:
   push:
@@ -7,18 +7,35 @@ on:
       - main
 
 jobs:
-  checkout-job:
+
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Build application
+        run: echo "Building application..."
 
-      - name: Show current directory
-        run: pwd
+      - name: Build completed
+        run: echo "Build successful!"
 
-      - name: List repository files
-        run: ls -la
+  test:
+    runs-on: ubuntu-latest
+    needs: build
 
-      - name: Print repository name
-        run: echo "Repository checkout completed!"
+    steps:
+      - name: Run tests
+        run: echo "Running application tests..."
+
+      - name: Test completed
+        run: echo "All tests passed!"
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Deploy application
+        run: echo "Deploying application..."
+
+      - name: Deployment completed
+        run: echo "Deployment successful!"
